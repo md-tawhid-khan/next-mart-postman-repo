@@ -1,0 +1,1862 @@
+{
+	"info": {
+		"_postman_id": "13639bb3-c8fa-4557-b843-cfa3f50d9f88",
+		"name": "NextMart",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40269344"
+	},
+	"item": [
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Register User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const result = pm.response.json();",
+									"pm.collectionVariables.set('USER_TOKEN', result?.data?.accessToken);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"fahim@mail.com\",\n  \"password\": \"123456\",\n  \"name\": \"Fahim Ahammed Firoz\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/user/",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"user",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All User",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{ADMIN_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{URL}}/user?page=1&limit=100&fields=name,email,hasShop",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"user"
+							],
+							"query": [
+								{
+									"key": "role",
+									"value": "customer",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "-createdAt",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "100"
+								},
+								{
+									"key": "searchTerm",
+									"value": "fahim",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "fahim1@ph.com",
+									"disabled": true
+								},
+								{
+									"key": "name",
+									"value": "Fahim",
+									"disabled": true
+								},
+								{
+									"key": "fields",
+									"value": "name,email,hasShop"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "My Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{URL}}/user/me",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"user",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update My Profile",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "data",
+									"value": "\n{\n  \"phoneNo\": \"01234567890\",\n  \"gender\": \"Male\",\n  \"dateOfBirth\": \"1995-05-15\",\n  \"address\": \"123, Some Street, Some City, Country\"\n}\n",
+									"type": "text"
+								},
+								{
+									"key": "profilePhoto",
+									"type": "file",
+									"src": "/Users/fahimahammedfiroz/Downloads/IMG_20220713_085641_525 (2).jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{URL}}/user/update-profile",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"user",
+								"update-profile"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Forgot/Reset Password",
+					"item": [
+						{
+							"name": "Step-1: Forgot Password",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const result = pm.response.json();",
+											"pm.collectionVariables.set('VENDOR_TOKEN', result?.data?.accessToken);"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"fahimfiroz.ph@gmail.com\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/auth/forgot-password",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"auth",
+										"forgot-password"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Step-2: Verify OTP",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const result = pm.response.json();",
+											"pm.collectionVariables.set('RESET_TOKEN', result?.data?.resetToken);"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"fahimfiroz.ph@gmail.com\",\n    \"otp\" : \"1465\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/auth/verify-otp",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"auth",
+										"verify-otp"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Step-3: Reset Password",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const result = pm.response.json();",
+											"pm.collectionVariables.set('VENDOR_TOKEN', result?.data?.accessToken);"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"token\": \"{{RESET_TOKEN}}\",\n    \"newPassword\": \"1234567\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/auth/reset-password",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"auth",
+										"reset-password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Refresh Token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const result = pm.response.json();",
+									"pm.collectionVariables.set('USER_TOKEN', result?.data?.token);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"rana@mail.com\",\n    \"password\": \"123456\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{LIVE_URL}}/auth/login",
+							"host": [
+								"{{LIVE_URL}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const result = pm.response.json();",
+									"pm.collectionVariables.set('USER_TOKEN', result?.data?.accessToken);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"tawhidvai@gmail.com\",\n    \"password\": \"12345678\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/auth/login",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh Token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const result = pm.response.json();",
+									"pm.collectionVariables.set('USER_TOKEN', result?.data?.accessToken);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2Nzg5NGFlMDkxMDg0NDkxNzdhMzY2OTIiLCJuYW1lIjoiUmFmc2FuIFJhbmEiLCJlbWFpbCI6InJhbmFAbWFpbC5jb20iLCJoYXNTaG9wIjp0cnVlLCJpc0FjdGl2ZSI6dHJ1ZSwicm9sZSI6InVzZXIiLCJpYXQiOjE3NDAxNTgzNzIsImV4cCI6MTc3MTcxNTk3Mn0.Wv6Ezd9q1oqFVp1wd6qNRavjXblQucTBcBxx5EGpZKI",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/auth/refresh-token",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"auth",
+								"refresh-token"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Shop",
+			"item": [
+				{
+					"name": "Create Shop",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "data",
+									"value": "{\n  \"shopName\": \"Tech Solutions II3\",\n  \"businessLicenseNumber\": \"BSN-1234567090\",\n  \"address\": \"123 Tech Street, Silicon Valley, CA\",\n  \"contactNumber\": \"+1-123-456-7890\",\n  \"website\": \"https://www.techsolutions.com\",\n  \"servicesOffered\": [\n    \"Computer Repair\",\n    \"Network Installation\",\n    \"Software Development\"\n  ],\n  \"establishedYear\": 2015,\n  \"socialMediaLinks\": {\n    \"facebook\": \"https://facebook.com/techsolutions\",\n    \"twitter\": \"https://twitter.com/techsolutions\",\n    \"instagram\": \"https://instagram.com/techsolutions\"\n  },\n  \"taxIdentificationNumber\": \"TIN-587654381\"\n}\n",
+									"type": "text"
+								},
+								{
+									"key": "logo",
+									"type": "file",
+									"src": "/Users/fahimahammedfiroz/Downloads/logoipsum-282.svg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{URL}}/shop",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"shop"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "My Shop",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{URL}}/shop/my-shop",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"shop",
+								"my-shop"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Category",
+			"item": [
+				{
+					"name": "Create Category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "data",
+									"value": "{\n  \"name\": \"Electronics 4\",\n  \"description\": \"Category for all electronic items such as mobiles, laptops, and cameras.\"\n}",
+									"type": "text"
+								},
+								{
+									"key": "icon",
+									"type": "file",
+									"src": "/Users/fahimahammedfiroz/Downloads/la-1.jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{URL}}/category",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"category"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Category",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{ADMIN_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "data",
+									"value": "{\n  \"name\": \"Gaget 3.1\",\n  \"description\": \"Category for all electronic items such as mobiles, laptops, and cameras.\",\n\"parent\": \"677e27c2c0229e1af291da8a\"\n}",
+									"type": "text"
+								},
+								{
+									"key": "icon",
+									"type": "file",
+									"src": "/Users/fahimahammedfiroz/Downloads/pngtree-modern-demo-logo-vector-file-png-image_9012000.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{URL}}/category?page=1&limit=10",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"category"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "searchTerm",
+									"value": "ele",
+									"disabled": true
+								},
+								{
+									"key": "fields",
+									"value": "name,icon",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Category",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{ADMIN_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "data",
+									"value": "{\n  \"name\": \"Electronic\",\n  \"description\": \"Category for all electronic items such as mobiles, laptops, and cameras.\"\n}",
+									"type": "text"
+								},
+								{
+									"key": "icon",
+									"type": "file",
+									"src": "/Users/fahimahammedfiroz/Downloads/pngtree-modern-demo-logo-vector-file-png-image_9012000.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{URL}}/category/6784da8ff8bb3af04cb26dcb",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"category",
+								"6784da8ff8bb3af04cb26dcb"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Category",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{URL}}/category/6790c735dadc38dc0e8fe48d",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"category",
+								"6790c735dadc38dc0e8fe48d"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Brand",
+			"item": [
+				{
+					"name": "Create Brand",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "data",
+									"value": "{\n    \"name\": \"Github\"\n}",
+									"type": "text"
+								},
+								{
+									"key": "logo",
+									"type": "file",
+									"src": "/Users/fahimahammedfiroz/Downloads/25231.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{URL}}/brand",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"brand"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Brand",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "data",
+									"value": "{\n    \"name\": \"HP\"\n}",
+									"type": "text"
+								},
+								{
+									"key": "logo",
+									"type": "file",
+									"src": "/Users/fahimahammedfiroz/Downloads/pngtree-modern-demo-logo-vector-file-png-image_9012000.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{URL}}/brand",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"brand"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Brand",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{ADMIN_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "data",
+									"value": "{\n    \"name\": \"Lenovo\"\n}",
+									"type": "text"
+								},
+								{
+									"key": "logo",
+									"type": "file",
+									"src": "/Users/fahimahammedfiroz/Downloads/pngtree-modern-demo-logo-vector-file-png-image_9012000.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{URL}}/brand/6784db1031af13750ec95aaa",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"brand",
+								"6784db1031af13750ec95aaa"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Brand",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{URL}}/brand/6790c5ae65bd5f9f8f29bca6",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"brand",
+								"6790c5ae65bd5f9f8f29bca6"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Product",
+			"item": [
+				{
+					"name": "Create Product",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "data",
+									"value": "{\n  \"name\": \"Lenovo XPS 16 Laptop\",\n  \"description\": \"The Lenovo XPS 16 is a high-performance laptop with a sleek design, perfect for work and play.\",\n  \"price\": 120455,\n  \"stock\": 50,\n  \"weight\": 1.24,\n  \"category\": \"68da44b64216a21e935bbeee\", \n  \"brand\": \"68da4b6ca396f6be49d3b8a0\",\n  \"availableColors\": [\n    \"Silver\",\n    \"Black\"\n  ],\n  \"specification\": {\n    \"processor\": \"Intel Core i7\",\n    \"ram\": \"16GB\",\n    \"storage\": \"512GB SSD\",\n    \"display\": \"13.3 inch FHD\"\n  },\n  \"keyFeatures\": [\n    \"Long battery life\",\n    \"Slim and lightweight\",\n    \"Fast performance\"\n  ]\n}\n",
+									"type": "text"
+								},
+								{
+									"key": "images",
+									"type": "file",
+									"src": [
+										"/C:/Users/MSI/Desktop/5c656ad7-10e1-42b2-9143-d37e212b7599.jpg",
+										"/C:/Users/MSI/Desktop/20221104_115708.jpg"
+									]
+								}
+							]
+						},
+						"url": {
+							"raw": "{{URL}}/product",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"product"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Product",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "data",
+									"value": "{\n  \"name\": \"Lenovo XPS 15 Laptop\",\n  \"description\": \"The Lenovo XPS 13 is a high-performance laptop with a sleek design, perfect for work and play.\",\n  \"price\": 120455,\n  \"stock\": 50,\n  \"weight\": 1.24,\n  \"category\": \"6784da8ff8bb3af04cb26dcb\", \n  \"brand\": \"6784db1031af13750ec95aaa\",\n  \"availableColors\": [\n    \"Silver\",\n    \"Black\"\n  ],\n  \"specification\": {\n    \"processor\": \"Intel Core i7\",\n    \"ram\": \"16GB\",\n    \"storage\": \"512GB SSD\",\n    \"display\": \"13.3 inch FHD\"\n  },\n  \"keyFeatures\": [\n    \"Long battery life\",\n    \"Slim and lightweight\",\n    \"Fast performance\"\n  ]\n}\n",
+									"type": "text"
+								},
+								{
+									"key": "images",
+									"type": "file",
+									"src": [
+										"/Users/fahimahammedfiroz/Downloads/la-2.jpg",
+										"/Users/fahimahammedfiroz/Downloads/la-1.jpg"
+									]
+								}
+							]
+						},
+						"url": {
+							"raw": "{{URL}}/product",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"product"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Product",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "data",
+									"value": "{\n  \"name\": \"Lenovo XPS 15 Laptop\",\n  \"description\": \"The Lenovo XPS 13 is a high-performance laptop with a sleek design, perfect for work and play.\",\n  \"price\": 120455,\n  \"stock\": 50,\n  \"weight\": 1.24,\n  \"category\": \"6784da8ff8bb3af04cb26dcb\", \n  \"brand\": \"6784db1031af13750ec95aaa\",\n  \"availableColors\": [\n    \"Silver\",\n    \"Black\"\n  ],\n  \"specification\": {\n    \"processor\": \"Intel Core i7\",\n    \"ram\": \"16GB\",\n    \"storage\": \"512GB SSD\",\n    \"display\": \"13.3 inch FHD\"\n  },\n  \"keyFeatures\": [\n    \"Long battery life\",\n    \"Slim and lightweight\",\n    \"Fast performance\"\n  ]\n}\n",
+									"type": "text"
+								},
+								{
+									"key": "images",
+									"type": "file",
+									"src": [
+										"/Users/fahimahammedfiroz/Downloads/la-2.jpg",
+										"/Users/fahimahammedfiroz/Downloads/la-1.jpg"
+									]
+								}
+							]
+						},
+						"url": {
+							"raw": "{{URL}}/product/678e22aa5d76459cf4e2d404",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"product",
+								"678e22aa5d76459cf4e2d404"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Product",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{VENDOR_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "data",
+									"value": "{\n  \"name\": \"Sample Product 5\",\n  \"description\": \"This is a detailed description of the sample product.\",\n  \"price\": 19.99,\n  \"stock\": 50,\n  \"weight\": 1.5,\n  \"offer\": 10,\n  \"category\": \"67791b9ef28821507bd4e158\"\n}\n",
+									"type": "text"
+								},
+								{
+									"key": "images",
+									"type": "file",
+									"src": "/Users/fahimahammedfiroz/Downloads/pngtree-modern-demo-logo-vector-file-png-image_9012000.png"
+								},
+								{
+									"key": "shop",
+									"value": "678e22985d76459cf4e2d3fd",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{URL}}/product?brands=69254cf90155f5c6a753c22b",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"product"
+							],
+							"query": [
+								{
+									"key": "categories",
+									"value": "6784da8ff8bb3af04cb26dcb,67ab82445cc5ab89b3442bf0",
+									"disabled": true
+								},
+								{
+									"key": "brands",
+									"value": "69254cf90155f5c6a753c22b"
+								},
+								{
+									"key": "inStock",
+									"value": "true",
+									"disabled": true
+								},
+								{
+									"key": "ratings",
+									"value": "0,1,3.5",
+									"disabled": true
+								},
+								{
+									"key": "fields",
+									"value": "name,averageRating",
+									"disabled": true
+								},
+								{
+									"key": "minPrice",
+									"value": "10",
+									"disabled": true
+								},
+								{
+									"key": "maxPrice",
+									"value": "100000",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "5",
+									"disabled": true
+								},
+								{
+									"key": "searchTerm",
+									"value": "cam",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "name",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Single Product",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{VENDOR_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "data",
+									"value": "{\n  \"name\": \"Sample Product 5\",\n  \"description\": \"This is a detailed description of the sample product.\",\n  \"price\": 19.99,\n  \"stock\": 50,\n  \"weight\": 1.5,\n  \"offer\": 10,\n  \"category\": \"67791b9ef28821507bd4e158\"\n}\n",
+									"type": "text"
+								},
+								{
+									"key": "images",
+									"type": "file",
+									"src": "/Users/fahimahammedfiroz/Downloads/pngtree-modern-demo-logo-vector-file-png-image_9012000.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{URL}}/product/678e22aa5d76459cf4e2d404",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"product",
+								"678e22aa5d76459cf4e2d404"
+							],
+							"query": [
+								{
+									"key": "category",
+									"value": "67791b9ef28821507bd4e158",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "5",
+									"disabled": true
+								},
+								{
+									"key": "searchTerm",
+									"value": "sample",
+									"disabled": true
+								},
+								{
+									"key": "minPrice",
+									"value": "10",
+									"disabled": true
+								},
+								{
+									"key": "maxPrice",
+									"value": "200",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "price",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Trending Products",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{VENDOR_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "data",
+									"value": "{\n  \"name\": \"Sample Product 5\",\n  \"description\": \"This is a detailed description of the sample product.\",\n  \"price\": 19.99,\n  \"stock\": 50,\n  \"weight\": 1.5,\n  \"offer\": 10,\n  \"category\": \"67791b9ef28821507bd4e158\"\n}\n",
+									"type": "text"
+								},
+								{
+									"key": "images",
+									"type": "file",
+									"src": "/Users/fahimahammedfiroz/Downloads/pngtree-modern-demo-logo-vector-file-png-image_9012000.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{URL}}/product/trending?limit=10",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"product",
+								"trending"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Shop Products",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{URL}}/product/my-shop-products",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"product",
+								"my-shop-products"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Flash Sale",
+			"item": [
+				{
+					"name": "Create Flash Sale",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"products\": [\n        \"678f9ae8f934d1b63ab3e10d\",\n        \"678f99a0f934d1b63ab3e0d1\"\n    ],\n    \"discountPercentage\": 25\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/flash-sale",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"flash-sale"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Flash Sell Product",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{ADMIN_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Winter Mega Flash Sale\",\n  \"products\": [\n    {\n      \"productId\": \"6784efff2a9d5a887afdab12\",\n      \"discountPercentage\": 30\n    },\n    {\n      \"productId\": \"6784e19608f6bec1249ec9b5\",\n      \"discountPercentage\": 25\n    }\n  ],\n  \"startDate\": \"2025-01-14T09:00:00Z\",\n  \"endDate\": \"2025-01-15T21:00:00Z\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/flash-sale/",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"flash-sale",
+								""
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "1",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Coupon",
+			"item": [
+				{
+					"name": "Create Coupon",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"TEST1\",\n  \"discountType\": \"Percentage\",\n  \"discountValue\": 30,\n  \"minOrderAmount\": 999,\n  \"maxDiscountAmount\": 350,\n  \"startDate\": \"2025-01-01T00:00:00.000Z\",\n  \"endDate\": \"2025-02-30T23:59:59.000Z\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/coupon",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"coupon"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Coupon by Code",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{ADMIN_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"discountValue\": 20,\n    \"minOrderAmount\": 200,\n    \"maxDiscountAmount\": 40\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/coupon/PH20/update-coupon",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"coupon",
+								"PH20",
+								"update-coupon"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Coupon",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{ADMIN_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"PH10\",\n  \"discountType\": \"Percentage\",\n  \"discountValue\": 10,\n  \"minOrderAmount\": 100,\n//   \"maxDiscountAmount\": 50,\n  \"startDate\": \"2025-01-01T00:00:00.000Z\",\n  \"endDate\": \"2025-02-30T23:59:59.000Z\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/coupon?discountType=Percentage",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"coupon"
+							],
+							"query": [
+								{
+									"key": "discountType",
+									"value": "Percentage"
+								},
+								{
+									"key": "searchTerm",
+									"value": "PH30",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "-discountValue",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Coupon By Code",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{ADMIN_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderAmount\": 120,\n  \"shopId\": \"67b20ce012e2241d555c692b\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/coupon/PH20",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"coupon",
+								"PH20"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Coupon",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{ADMIN_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"PH10\",\n  \"discountType\": \"Percentage\",\n  \"discountValue\": 10,\n  \"minOrderAmount\": 100,\n//   \"maxDiscountAmount\": 50,\n  \"startDate\": \"2025-01-01T00:00:00.000Z\",\n  \"endDate\": \"2025-02-30T23:59:59.000Z\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/coupon/6786140115789d630f94f253",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"coupon",
+								"6786140115789d630f94f253"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Order",
+			"item": [
+				{
+					"name": "Create Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"products\": [\n        {\n            \"product\": \"678e8f2dd8fd5876e445c093\",\n            \"color\": \"White\",\n            \"quantity\": 2\n        }\n    \n    ],\n    \"coupon\": \"PH10\", \n    \"shippingAddress\": \"123 Main St, Cityville, XYZ, 12345\",\n    \"paymentMethod\": \"Online\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/order",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"order"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "My Shop Orders",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{URL}}/order/my-shop-orders",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"order",
+								"my-shop-orders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Order Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{URL}}/order/678f6a5c66322a8619b14d0e",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"order",
+								"678f6a5c66322a8619b14d0e"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "My Orders",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{URL}}/order/my-orders",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"order",
+								"my-orders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change Order Status",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"Processing\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/order/6786967c84901ab0a4230d06/status",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"order",
+								"6786967c84901ab0a4230d06",
+								"status"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Payment",
+			"item": [
+				{
+					"name": "Init Payment",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{URL}}/payment",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"payment"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "IPN",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{URL}}/ssl/validate?tran_id=993829fnnerq",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"ssl",
+								"validate"
+							],
+							"query": [
+								{
+									"key": "tran_id",
+									"value": "993829fnnerq"
+								},
+								{
+									"key": "val_id",
+									"value": "hhhhh",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Review",
+			"item": [
+				{
+					"name": "Create Review",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"review\": \"It was worth buying this product\",\n  \"rating\": 5,\n  \"product\": \"678e22aa5d76459cf4e2d404\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/review",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"review"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Review",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{ADMIN_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"review\": \"This is a fantastic product! Highly recommend it.\",\n  \"rating\": 5,\n  \"product\": \"64b2f9a90c0a1b00123abc45\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/review",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"review"
+							],
+							"query": [
+								{
+									"key": "searchTerm",
+									"value": "worth",
+									"disabled": true
+								},
+								{
+									"key": "rating",
+									"value": "5",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Meta",
+			"item": [
+				{
+					"name": "Get Meta Data",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{USER_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{URL}}/meta?startDate=2025-01-01&endDate=2025-01-31",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"meta"
+							],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2025-01-01"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-01-31"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "URL",
+			"value": "http://localhost:3001/api/v1"
+		},
+		{
+			"key": "ADMIN_TOKEN",
+			"value": ""
+		},
+		{
+			"key": "USER_TOKEN",
+			"value": ""
+		},
+		{
+			"key": "RESET_TOKEN",
+			"value": ""
+		}
+	]
+}
